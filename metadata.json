@@ -1,0 +1,8 @@
+{
+  "name": "碁盤道場9路盤ver1",
+  "description": "白番の定石も。\n9路盤で定石と序盤〜中盤の打ち方を基礎から学べる囲碁練習アプリ",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
