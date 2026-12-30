@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowRight,
   RotateCcw,
   SkipForward,
   Undo2,
@@ -466,7 +467,7 @@ export default function App() {
       }
 
       if (candidate.grade === 'best') {
-        setCoachNotice(`★ 正解：${candidate.coord}（${candidate.shapeName ?? '好手'}）`);
+        setCoachNotice(`★ 正解：${candidate.coord}（${candidate.shapeName ?? '好手'}）— ${candidate.reason}`);
       } else if (candidate.grade === 'good') {
         setCoachNotice(`○ 次善手：${candidate.coord} — ${candidate.reason}`);
       } else {
@@ -1021,6 +1022,29 @@ export default function App() {
                     アゲハマ 黒 <strong className="font-mono text-[#1E1C1A]">{board.captures.B}</strong> / 白{' '}
                     <strong className="font-mono text-[#1E1C1A]">{board.captures.W}</strong>
                   </span>
+                  {mode === 'quiz' &&
+                    !quizCompleted &&
+                    !quizWaitingReply &&
+                    quizSelected?.grade === 'best' && (
+                      <button
+                        type="button"
+                        onClick={advanceQuizFromCurrent}
+                        className="inline-flex h-8 items-center gap-1 rounded-[4px] bg-[#2B4C6F] px-3 text-xs font-medium text-white transition-colors hover:bg-[#233E5B] whitespace-nowrap shrink-0"
+                      >
+                        次へ進む
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                  {mode === 'quiz' && quizCompleted && !quizWaitingReply && (
+                    <button
+                      type="button"
+                      onClick={handleNextLesson}
+                      className="inline-flex h-8 items-center gap-1 rounded-[4px] bg-[#2B4C6F] px-3 text-xs font-medium text-white transition-colors hover:bg-[#233E5B] whitespace-nowrap shrink-0"
+                    >
+                      次の定石へ
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  )}
                 </div>
 
                 {/* Action buttons */}
